@@ -1,5 +1,5 @@
 # Build plan (check off in order)
-- [ ] 1. config.py, requirements.txt
+- [x] 1. config.py, requirements.txt
 - [ ] 2. src/preprocess.py (+ standalone test, --debug_vis)
 - [ ] 3. src/dataset.py, src/model.py (forward shape + param count < 2M)
 - [ ] 4. src/train.py
