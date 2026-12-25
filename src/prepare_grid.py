@@ -28,10 +28,20 @@ def digit_span(align_path):
     return int(s) // SAMPLES_PER_FRAME, int(e) // SAMPLES_PER_FRAME + 1, w
 
 
+def find_align_dir(vids, align_root):
+    """Alignment folder numbers do not always match video folder numbers, so match by file name."""
+    overlap = {d: len(vids.keys() & {p.stem for p in d.glob("*.align")})
+               for d in sorted(align_root.iterdir()) if d.is_dir()}
+    best = max(overlap, key=overlap.get, default=None)
+    if best is None or overlap[best] == 0:
+        raise FileNotFoundError(f"no alignment folder in {align_root} matches these videos")
+    return best
+
+
 def prepare_speaker(spk, raw, out_root, context, max_per_class, rng):
     vids = {p.stem: p for p in (raw / spk / spk).glob("*.mpg")}
     jobs = {c: [] for c in config.CLASSES}
-    for al in (raw / "alignments" / "alignments" / spk).glob("*.align"):
+    for al in find_align_dir(vids, raw / "alignments" / "alignments").glob("*.align"):
         span = digit_span(al)
         if span and al.stem in vids:
             jobs[span[2]].append((vids[al.stem], span))
