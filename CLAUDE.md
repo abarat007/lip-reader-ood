@@ -27,3 +27,10 @@ Project spec: see PLAN.md. Goal: isolated-word lip reading (10 classes) that gen
 - Train and OOD data go through the same src/preprocess.py. Output (1, 30, 64, 128) float32.
 - Splits are always by speaker_id, never random.
 - Model < 2M params. Input [B,1,30,64,128] -> [B,10].
+
+## Environment and secrets
+- Use uv only: `uv add <pkg>`, `uv run python -m src.train`, `uv sync`. No pip, no manual venvs.
+- Keep `requirements.txt` in sync with `uv export --no-hashes -o requirements.txt` for Colab.
+- Never commit API keys, tokens, kaggle.json, .env files, absolute home paths, or machine info.
+  Read secrets from environment variables; document names in `.env.example` with empty values.
+- Before every commit, check `git diff --cached` for anything that looks like a secret.

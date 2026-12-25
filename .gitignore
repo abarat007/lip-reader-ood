@@ -12,3 +12,22 @@ outputs/
 *.mp4
 *.gif
 !data/**/.gitkeep
+
+# secrets and environment info
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+secrets/
+credentials*.json
+client_secret*.json
+service_account*.json
+kaggle.json
+.kaggle/
+.netrc
+*.token
+.claude/settings.local.json
+wandb/
+.python-version.local
