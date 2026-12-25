@@ -3,5 +3,5 @@
 - [x] 2. src/preprocess.py (+ standalone test, --debug_vis)
 - [x] 3. src/dataset.py, src/model.py (forward shape + param count < 2M)
 - [x] 3b. src/prepare_grid.py (GRID digit clips + metadata.csv)
-- [ ] 4. src/train.py
+- [x] 4. src/train.py
 - [ ] 5. src/evaluate_ood.py, src/calibrate_ood.py, scripts/record_ood_helper.py
