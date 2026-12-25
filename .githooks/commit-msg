@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Keeps commit messages short, plain, and free of AI attribution.
+msg_file="$1"
+subject=$(head -n1 "$msg_file")
+if grep -qiE 'claude|anthropic|co-authored-by|generated with' "$msg_file"; then
+  echo "commit blocked: remove Claude/Anthropic/co-author lines." >&2; exit 1
+fi
+if [ ${#subject} -gt 72 ]; then
+  echo "commit blocked: subject is ${#subject} chars; keep it under 72." >&2; exit 1
+fi

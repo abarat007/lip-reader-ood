@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.ipynb_checkpoints/
+data/raw_public/
+data/raw_ood/
+data/processed/
+checkpoints/
+outputs/
+*.pt
+*.mp4
+*.gif
+!data/**/.gitkeep
